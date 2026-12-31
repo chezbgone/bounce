@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounce</title>
+<link rel="icon" href="bounce.svg">
+<style>
+  body {
+    margin: 0;
+    background: #000;
+    color: #20251f;
+    font: 1rem/1.5 system-ui, sans-serif;
+  }
+  main {
+    background: #faf9f4;
+    box-sizing: border-box;
+    min-height: 100svh;
+    padding: 1.5rem 1rem;
+    align-content: center;
+  }
+  .content { max-width: 29rem; margin: auto; }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 9vw, 2.75rem);
+    line-height: 1;
+    letter-spacing: -.075em;
+    font-weight: 800;
+  }
+  p { margin: .5rem 0 0; color: #50564e; }
+  form { margin: 2rem 0 1.5rem; }
+  label { display: block; font-size: .875rem; font-weight: 600; }
+  input, button {
+    box-sizing: border-box;
+    font: inherit;
+    border-radius: 0;
+    padding: .375rem .625rem;
+    min-height: 2.5rem;
+    width: 100%;
+  }
+  input {
+    font: 1rem/1.5 system-ui, sans-serif;
+    padding-block: .25rem;
+    color: inherit;
+    background: white;
+    border: 1px solid #898f84;
+  }
+  input::placeholder { color: #70756d; opacity: 1; }
+  /* Keep the example outside the browser's clipped placeholder line box. */
+  .url-field { display: grid; margin-top: .25rem; }
+  .url-field input, .url-example { grid-area: 1 / 1; min-width: 0; }
+  .url-field input { margin: 0; }
+  .url-example {
+    align-self: center;
+    margin-inline: calc(.625rem + 1px);
+    font: 1rem/1.75 system-ui, sans-serif;
+    color: #70756d;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .url-field input:not(:placeholder-shown) + .url-example { display: none; }
+  :focus-visible { outline: 2px solid #125c3e; outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    button { transition: background-color 100ms ease-out; }
+    fieldset input {
+      transition: border-bottom-color 100ms ease-out, box-shadow 100ms ease-out;
+    }
+  }
+  fieldset input:focus {
+    border-bottom-color: #125c3e;
+    box-shadow: inset 0 -2px #125c3e;
+    outline: 2px solid transparent;
+  }
+  .options, .actions, .background {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+  .options { margin-top: 1rem; align-items: end; }
+  .options label { flex: 0 1 6rem; min-width: 0; }
+  @media (max-width: 22rem) {
+    .options { gap: .75rem; }
+    .options label { flex-basis: 5.5rem; }
+  }
+  .actions { justify-content: space-between; margin: 1.5rem 0 2rem; }
+  .background { gap: .5rem; }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  fieldset + fieldset { margin-top: 2rem; }
+  legend { padding: 0; font-weight: 700; margin-bottom: .375rem; }
+  fieldset:only-child :is(legend, button) { display: none; }
+  label input { display: block; margin-top: .25rem; }
+  button.secondary {
+    width: auto;
+    font-size: .875rem;
+    background: #dceee2;
+    color: #104e33;
+  }
+  button.secondary:hover { background: #bfe1cc; }
+  fieldset button.secondary { margin-left: auto; background: #f6e2dc; color: #79281f; }
+  fieldset button.secondary:hover { background: #efc9be; }
+  .error { color: #972f24; font-size: .9375rem; margin-top: .375rem; }
+  #bg { width: 2.75rem; padding: .25rem; cursor: pointer; }
+  #bg::-webkit-color-swatch-wrapper { padding: 0; }
+  output { font: .875rem monospace; }
+  button {
+    background: #166542;
+    color: white;
+    border: 0;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  button:not(.secondary):hover { background: #104e33; }
+  details { border-top: 1px solid #d4d6cd; font-size: .9375rem; }
+  summary { padding: .625rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+  details p { margin: 0; }
+  code { overflow-wrap: anywhere; }
+  .bouncer {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: min(clamp(120px, 21vw, 360px), 34vh * var(--ratio, 3.34));
+    max-width: 55vw;
+    max-height: 34vh;
+    user-select: none;
+    will-change: transform;
+  }
+  .bouncer.sized {
+    width: min(var(--size), 90vh * var(--ratio, 1));
+    max-width: 90vw;
+    max-height: 90vh;
+  }
+</style>
+<main hidden>
+  <div class="content">
+    <h1>Bounce</h1>
+    <p>Make images bounce around your screen.</p>
+    <template>
+      <fieldset>
+        <legend></legend>
+        <label>Image URL
+          <span class="url-field">
+            <input name="image" type="url" required pattern="[Hh][Tt][Tt][Pp][Ss]?://.+"
+                   title="Use an http:// or https:// link" placeholder=" ">
+            <span class="url-example" aria-hidden="true">https://example.com/logo.png</span>
+          </span>
+        </label>
+        <p class="error" role="alert" hidden>Couldn’t load this image. Check the link or try an image that allows embedding.</p>
+        <div class="options">
+          <label>Width (px)
+            <input name="size" type="number" min="1" placeholder="Auto">
+          </label>
+          <label>Speed (×)
+            <input name="speed" type="number" min="0.01" step="any" value="1">
+          </label>
+          <button class="secondary" type="button">Remove</button>
+        </div>
+      </fieldset>
+    </template>
+    <form method="get">
+      <div id="images"></div>
+      <div class="actions">
+        <button id="add" class="secondary" type="button">+ Add image</button>
+        <div class="background">
+          <label for="bg">Background color</label>
+          <input id="bg" name="bg" type="color" value="#000000">
+          <output for="bg">#000000</output>
+        </div>
+      </div>
+      <button>Start</button>
+    </form>
+    <details>
+      <summary>How to make a direct link</summary>
+      <p>Once the animation starts, copy the address from your browser. Each <code>image</code> starts a new group.
+        Put its <code>size</code> and <code>speed</code> before the next image. One <code>bg</code> sets the background for all images.</p>
+    </details>
+  </div>
+</main>
+<script src="bounce.js"></script>
+</html>
