@@ -18,9 +18,6 @@ Use `&speed=2` for twice the normal speed or `&speed=0.5` for half speed.
 The minimum is 0.01 and the default is 1. The image box touches the viewport edges when it bounces.
 Transparent padding in the image can still leave a visible gap.
 
-Try the local logo on blue at
-http://127.0.0.1:8080/?image=http://127.0.0.1:8080/bounce.svg&bg=182040&size=300
-
 For links with their own query parameters, encode the whole link using
 `"?image=" + encodeURIComponent(imageUrl)` to preserve characters like & and +.
 
@@ -31,6 +28,6 @@ Each `image` starts a group. Put its optional `size` and `speed` before the next
 `image`. Keep the parameters in order. The background applies to all groups.
 Images pass through each other. If any link fails, the form flags it for editing.
 
-Try two copies of the local logo with different widths and speeds:
+Replace both example URLs with your own to try different widths and speeds.
 
-http://127.0.0.1:8080/?image=http://127.0.0.1:8080/bounce.svg&size=200&speed=1&image=http://127.0.0.1:8080/bounce.svg&size=100&speed=2&bg=182040
+http://127.0.0.1:8080/?image=https://example.com/logo.png&size=200&speed=1&image=https://example.com/logo.png&size=100&speed=2&bg=182040
