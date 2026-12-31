@@ -1,3 +1,4 @@
+const defaultSpeed = 2;
 const params = new URLSearchParams(location.search);
 const bg = params.get("bg")?.trim() || "black";
 const background = /^(?:[\da-f]{3}|[\da-f]{6})$/i.test(bg) ? "#" + bg : bg;
@@ -20,7 +21,7 @@ function parseImages(params) {
   return groups.map(({ source = "", size, speed }) => ({
     source,
     size: Number.isSafeInteger(size) && size > 0 ? size : "",
-    speed: Number.isFinite(speed) && speed >= 0.01 ? speed : 1,
+    speed: Number.isFinite(speed) && speed >= 0.01 ? speed : defaultSpeed,
   }));
 }
 
@@ -36,7 +37,7 @@ function showInfo(groups) {
     });
   }
 
-  function addRow({ source = "", size = "", speed = 1 } = {}) {
+  function addRow({ source = "", size = "", speed = defaultSpeed } = {}) {
     const row = template.content.firstElementChild.cloneNode(true);
     const field = row.elements.namedItem("image");
     field.value = source;

@@ -118,8 +118,7 @@
   .bouncer {
     position: fixed;
     inset: 0 auto auto 0;
-    width: min(clamp(120px, 21vw, 360px), 34vh * var(--ratio, 3.34));
-    max-width: 55vw;
+    width: min(10vw, 34vh * var(--ratio, 3.34));
     max-height: 34vh;
     user-select: none;
     will-change: transform;
@@ -150,7 +149,7 @@
             <input name="size" type="number" min="1" placeholder="Auto">
           </label>
           <label>Speed (×)
-            <input name="speed" type="number" min="0.01" step="any" value="1">
+            <input name="speed" type="number" min="0.01" step="any">
           </label>
           <button class="secondary" type="button">Remove</button>
         </div>

@@ -12,10 +12,11 @@ Use a three- or six-digit hex color without the # or a CSS color name like `navy
 The default is black.
 
 Set the image width in pixels with `&size=300`. The image keeps its proportions
-and fits within 90% of the screen in each direction. Omit size for automatic sizing.
+and fits within 90% of the screen in each direction. Omit size to use 10% of the window width,
+scaled down if needed to fit within 34% of the window height.
 
-Use `&speed=2` for twice the normal speed or `&speed=0.5` for half speed.
-The minimum is 0.01 and the default is 1. The image box touches the viewport edges when it bounces.
+Speed defaults to 2×. Use `&speed=1` for half the default speed or `&speed=4` for double.
+The minimum is 0.01. The image box touches the viewport edges when it bounces.
 Transparent padding in the image can still leave a visible gap.
 
 For links with their own query parameters, encode the whole link using
